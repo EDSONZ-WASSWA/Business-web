@@ -1,0 +1,283 @@
+:root {
+  --primary-orange: #ff8c00;
+  --primary-orange-light: #ffa500;
+  --secondary-green: #22c55e;
+  --secondary-green-dark: #10b981;
+  --dark-bg: #1a1a1a;
+  --light-bg: #f8f8f8;
+  --text-dark: #2d2d2d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(26, 26, 26, 0.95) !important;
+}
+
+.navbar-brand span {
+  font-size: 1.3em;
+}
+
+.border-warning {
+  border-color: var(--primary-orange) !important;
+}
+
+.navbar .nav-link {
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: var(--primary-orange) !important;
+}
+
+/* - Section */
+.hero-section {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.05) 0%, rgba(34, 197, 94, 0.05) 100%);
+  min-height: 100vh;
+}
+
+.hero-section h1 {
+  color: var(--text-dark);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-section .lead {
+  color: #666;
+  font-size: 1.2rem;
+}
+
+/* Buttons */
+.btn-warning {
+  background-color: var(--primary-orange);
+  border-color: var(--primary-orange);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+  background-color: var(--primary-orange-light);
+  border-color: var(--primary-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2);
+}
+
+.btn-outline-warning {
+  color: var(--primary-orange);
+  border-color: var(--primary-orange);
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--primary-orange);
+  border-color: var(--primary-orange);
+  color: white;
+}
+
+/* Feature Cards */
+.feature-card {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+}
+.hero-img{
+  background-image: url(public/rolls_royce3.jpg);
+  background-repeat: no-repeat;
+  object-fit:contain;
+  background-position-y: 60%;
+  background-position-x: 35%;
+}
+
+/* Vehicle Cards */
+.vehicle-card {
+  transition: all 0.3s ease;
+  border: 1px solid #eee;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.vehicle-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+}
+
+.badge.bg-success {
+  background-color: var(--secondary-green) !important;
+}
+
+/* Car List */
+.car-btn {
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+  text-transform: none;
+  background-color: white;
+}
+
+.car-btn:hover {
+  border-color: var(--primary-orange);
+  background-color: #fff9f0;
+}
+
+.car-btn.active {
+  border-color: var(--primary-orange);
+  background-color: rgba(255, 140, 0, 0.1);
+  color: var(--text-dark);
+}
+
+/* Car Specs */
+.car-specs {
+  border: 1px solid #eee;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+#details-content {
+  font-size: 0.95rem;
+}
+
+/* Team Cards */
+.team-card {
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Form Styles */
+.form-control,
+.form-select {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.15);
+}
+
+.form-label {
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* Alert */
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+.alert-success {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--secondary-green-dark);
+}
+
+.alert-danger {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #991b1b;
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark-bg);
+}
+
+footer a {
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--primary-orange) !important;
+}
+
+/* Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.bg-light {
+  background-color: var(--light-bg) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .display-6 {
+    font-size: 1.8rem;
+  }
+}
+
+/* 3D Canvas */
+#canvas-container {
+  border: 2px solid #e0e0e0;
+}
+
+.car-viewer-container {
+  border: 1px solid #e0e0e0;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}

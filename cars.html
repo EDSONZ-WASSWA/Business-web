@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cars - DK-Motors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-warning">
+        <div class="container-lg">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-warning">DK</span>-Motors
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="cars.html">Our Cars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="py-5 bg-dark text-white mt-5">
+        <div class="container-lg text-center">
+            <h1 class="display-5 fw-bold mb-3">Our Exclusive Fleet</h1>
+            <p class="fs-5">Explore our vehicles in stunning 3D. Click on any car to view it in detail.</p>
+        </div>
+    </section>
+
+    <!-- 3D Car Viewer Section -->
+    <section class="py-5">
+        <div class="container-lg">
+            <h2 class="text-center display-6 fw-bold mb-5">Interactive 3D Showcase</h2>
+            <div class="row g-4">
+                <!-- 3D Viewer -->
+                <div class="col-lg-8">
+                    <div class="car-viewer-container bg-light rounded-3 p-4 shadow-sm" style="background-image: url(public/tesla3.jpg); background-repeat: no-repeat;">
+                        <canvas id="canvas3d" width="100%" height="600"></canvas>
+                        <div id="canvas-container" style="width: 100%; height: 600px; background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%); border-radius: 12px; position: relative; overflow: hidden;" >
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666;" >
+                                <div style="font-size: 48px; margin-bottom: 20px;"><img src="public/ford.jpg" alt=""></div>
+                                <p style="font-size: 18px; font-weight: bold;">3D Car Viewer</p>
+                                <p style="font-size: 14px;">Select a car below to view in 3D</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Selection -->
+                <div class="col-lg-4">
+                    <div class="car-specs bg-white rounded-3 p-4 shadow-sm">
+                        <h4 class="fw-bold mb-4">Select a Vehicle</h4>
+                        <div class="car-list">
+                            <button class="car-item btn btn-outline-warning w-100 text-start p-3 mb-3 car-btn" data-car="tesla">
+                                <div class="fw-bold">Tesla Model S</div>
+                                <div class="small text-muted">2023 • Electric Sedan</div>
+                            </button>
+                            <button class="car-item btn btn-outline-warning w-100 text-start p-3 mb-3 car-btn" data-car="bmw">
+                                <div class="fw-bold">BMW 3 Series</div>
+                                <div class="small text-muted">2022 • Luxury Sedan</div>
+                            </button>
+                            <button class="car-item btn btn-outline-warning w-100 text-start p-3 mb-3 car-btn" data-car="audi">
+                                <div class="fw-bold">Audi A4</div>
+                                <div class="small text-muted">2023 • Premium Sedan</div>
+                            </button>
+                            <button class="car-item btn btn-outline-warning w-100 text-start p-3 mb-3 car-btn" data-car="mercedes">
+                                <div class="fw-bold">Mercedes C-Class</div>
+                                <div class="small text-muted">2022 • Executive Sedan</div>
+                            </button>
+                            <button class="car-item btn btn-outline-warning w-100 text-start p-3 mb-3 car-btn" data-car="porsche">
+                                <div class="fw-bold">Porsche 911</div>
+                                <div class="small text-muted">2023 • Sports Car</div>
+                            </button>
+                        </div>
+
+                        <!-- Car Details -->
+                        <div id="car-details" class="mt-4 pt-4 border-top">
+                            <h5 class="fw-bold mb-3 text-warning">Vehicle Details</h5>
+                             <div id="car-image-container" class="mb-4">
+                                <img id="car-image" src="public/gmc.jpg" alt="public/rolls_royce1.jpg" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; background: #f0f0f0;">
+                            </div>
+                            <div id="details-content">
+                                <p class="text-muted">Select a car to view specifications</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section class="py-5 bg-light">
+        <div class="container-lg">
+            <h2 class="text-center display-6 fw-bold mb-5">Featured Vehicles</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="vehicle-card bg-white rounded-3 overflow-hidden shadow-sm h-100">
+                        <div class="vehicle-image" style="background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px;">
+                           <img src="public/tesla1.jpg" alt="">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Tesla Model S</h5>
+                            <p class="text-muted small mb-3">2023 • 25,000 miles</p>
+                            <div class="mb-3">
+                                <span class="badge bg-success">Electric</span>
+                                <span class="badge bg-warning text-dark">AWD</span>
+                            </div>
+                            <p class="mb-3"><strong>UGX.85M</strong></p>
+                            <button class="btn btn-warning w-100 fw-bold">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="vehicle-card bg-white rounded-3 overflow-hidden shadow-sm h-100">
+                        <div class="vehicle-image" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px;">
+                           <img src="public/benz1.jpg" alt="">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">BMW 3 Series</h5>
+                            <p class="text-muted small mb-3">2022 • 15,000 miles</p>
+                            <div class="mb-3">
+                                <span class="badge bg-info">Gasoline</span>
+                                <span class="badge bg-warning text-dark">RWD</span>
+                            </div>
+                            <p class="mb-3"><strong>UGX.95M</strong></p>
+                            <button class="btn btn-warning w-100 fw-bold">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="vehicle-card bg-white rounded-3 overflow-hidden shadow-sm h-100">
+                        <div class="vehicle-image" style="background: linear-gradient(135deg, #c41e3a 0%, #ff4444 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px;">
+                           <img src="public/car-posh.jpg" alt="">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Porsche 911</h5>
+                            <p class="text-muted small mb-3">2023 • 5,000 miles</p>
+                            <div class="mb-3">
+                                <span class="badge bg-danger">Turbo</span>
+                                <span class="badge bg-warning text-dark">AWD</span>
+                            </div>
+                            <p class="mb-3"><strong>UGX.400M</strong></p>
+                            <button class="btn btn-warning w-100 fw-bold">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="vehicle-card bg-white rounded-3 overflow-hidden shadow-sm h-100">
+                        <div class="vehicle-image" style="background: linear-gradient(135deg, #22C55E 0%, #10b981 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 60px;">
+                           <img src="public/audiA4.jpg" alt="">
+                        </div>
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">Audi A4</h5>
+                            <p class="text-muted small mb-3">2023 • 12,000 miles</p>
+                            <div class="mb-3">
+                                <span class="badge bg-success">Hybrid</span>
+                                <span class="badge bg-warning text-dark">FWD</span>
+                            </div>
+                            <p class="mb-3"><strong>UGX.450M</strong></p>
+                            <button class="btn btn-warning w-100 fw-bold">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container-lg">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <h5 class="text-warning">DK-Motors</h5>
+                    <p>Your trusted partner in finding the perfect vehicle since 2004.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-warning">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="cars.html" class="text-white text-decoration-none">Our Cars</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-warning">Hours</h6>
+                    <p>Monday - Friday: 9AM - 6PM<br>Sunday: 10AM - 4PM<br>Surtaday: Closed</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-warning">Contact</h6>
+                    <p>Phone: (+256) 778-774-441<br>Email: info@dkmotors.com<br>Address: Kampala Uganda,Bugoloobi, Old Kampala Road</p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <p>&copy; 2025 DK-Motors. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
